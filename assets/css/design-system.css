@@ -1,0 +1,210 @@
+/* Design system foundation. theme.json owns the values; these stable aliases
+ * connect the block editor canvas and every responsive composition. */
+:root, .editor-styles-wrapper {
+ --light-bg: var(--wp--custom--design--color--bg);
+ --light-bg-soft: var(--wp--custom--design--color--bg-soft);
+ --light-bg-tint: var(--wp--custom--design--color--bg-tint);
+ --light-bg-dark: var(--wp--custom--design--color--bg-dark);
+ --light-surface: var(--wp--custom--design--color--surface);
+ --light-surface-dark: var(--wp--custom--design--color--surface-dark);
+ --light-text: var(--wp--custom--design--color--text);
+ --light-text-muted: var(--wp--custom--design--color--text-muted);
+ --light-text-on-dark: var(--wp--custom--design--color--text-on-dark);
+ --light-text-on-dark-muted: var(--wp--custom--design--color--text-on-dark-muted);
+ --light-primary: var(--wp--custom--design--color--primary);
+ --light-accent: var(--wp--custom--design--color--accent);
+ --light-gold: var(--wp--custom--design--color--gold);
+ --light-primary-bright: var(--wp--custom--design--color--primary-bright);
+ --light-primary-deep: var(--wp--custom--design--color--primary-deep);
+ --light-border: var(--wp--custom--design--color--border);
+ --light-border-strong: var(--wp--custom--design--color--border-strong);
+ --light-focus: var(--wp--custom--design--color--focus);
+ --light-error: var(--wp--custom--design--color--error);
+ --light-error-border: var(--wp--custom--design--color--error-border);
+ --light-error-bg: var(--wp--custom--design--color--error-bg);
+ --light-disabled-bg: var(--wp--custom--design--color--disabled-bg);
+ --light-disabled-text: var(--wp--custom--design--color--disabled-text);
+ --light-on-dark-accent: var(--wp--custom--design--color--on-dark-accent);
+ --light-on-dark-border: var(--wp--custom--design--color--on-dark-border);
+ --light-on-dark-hover: var(--wp--custom--design--color--on-dark-hover);
+ --light-radius-small: var(--wp--custom--design--radius--small);
+ --light-radius-button: var(--wp--custom--design--radius--button);
+ --light-radius-standard: var(--wp--custom--design--radius--standard);
+ --light-radius-image: var(--wp--custom--design--radius--image);
+ --light-ease: var(--wp--custom--design--motion--ease);
+ --light-duration-fast: var(--wp--custom--design--motion--fast);
+ --light-duration-standard: var(--wp--custom--design--motion--standard);
+ --light-duration-expressive: var(--wp--custom--design--motion--expressive);
+ --light-button-height: var(--wp--custom--design--action--height);
+ --light-button-height-compact: var(--wp--custom--design--action--compact-height);
+ --light-control-height: var(--wp--custom--design--action--control-height);
+ --light-gradient-primary: var(--wp--custom--design--action--gradient);
+ --light-gradient-primary-hover: var(--wp--custom--design--action--gradient-hover);
+ --light-gradient-primary-active: var(--wp--custom--design--action--gradient-active);
+ --light-type-display: var(--wp--custom--design--type--display);
+ --light-type-section: var(--wp--custom--design--type--section);
+ --light-type-editorial: var(--wp--custom--design--type--editorial);
+ --light-type-editorial-display: var(--wp--custom--design--type--editorial-display);
+ --light-type-component: var(--wp--custom--design--type--component);
+ --light-type-compact-heading: var(--wp--custom--design--type--compact-heading);
+ --light-type-question: var(--wp--custom--design--type--question);
+ --light-type-lead: var(--wp--custom--design--type--lead);
+ --light-type-body: var(--wp--custom--design--type--body);
+ --light-type-small: var(--wp--custom--design--type--small);
+ --light-type-meta: var(--wp--custom--design--type--meta);
+ --light-type-eyebrow: var(--wp--custom--design--type--eyebrow);
+ --light-type-category: var(--wp--custom--design--type--category);
+ --light-type-button: var(--wp--custom--design--type--button);
+ --light-type-navigation: var(--wp--custom--design--type--navigation);
+ --light-measure-answer: var(--wp--custom--measure--answer);
+ --light-leading-body: var(--wp--custom--design--leading--body);
+ --light-leading-heading: var(--wp--custom--design--leading--heading);
+ --light-focus-outline: var(--wp--custom--design--focus--outline);
+ --light-focus-ring: var(--wp--custom--design--focus--ring);
+ --light-focus-offset: var(--wp--custom--design--focus--offset);
+ --light-shadow-button: var(--wp--custom--design--shadow--button);
+ --light-shadow-button-hover: var(--wp--custom--design--shadow--button-hover);
+ --light-shadow-button-active: var(--wp--custom--design--shadow--button-active);
+ --light-space-4: var(--wp--custom--design--space--4);
+ --light-space-8: var(--wp--custom--design--space--8);
+ --light-space-12: var(--wp--custom--design--space--12);
+ --light-space-16: var(--wp--custom--design--space--16);
+ --light-space-20: var(--wp--custom--design--space--20);
+ --light-space-24: var(--wp--custom--design--space--24);
+ --light-space-32: var(--wp--custom--design--space--32);
+ --light-space-40: var(--wp--custom--design--space--40);
+ --light-space-48: var(--wp--custom--design--space--48);
+ --light-space-64: var(--wp--custom--design--space--64);
+ --light-space-80: var(--wp--custom--design--space--80);
+ --light-space-96: var(--wp--custom--design--space--96);
+ --light-space-120: var(--wp--custom--design--space--120);
+ --light-space-144: var(--wp--custom--design--space--144);
+ --light-component-gap: var(--wp--custom--design--component--gap);
+ --light-content-gap: var(--wp--custom--design--component--content-gap);
+ --light-card-padding: var(--wp--custom--design--component--card-padding);
+}
+
+/* One two-tone focus ring remains visible across every surface. */
+:where(.wp-site-blocks, .editor-styles-wrapper) :focus-visible,
+.skip-link:focus-visible {
+ outline: var(--light-focus-outline);
+ outline-offset: var(--light-focus-offset);
+ box-shadow: var(--light-focus-ring);
+}
+
+/* Primary and secondary actions share one control geometry. */
+:is(.light-v1__primary, .light-v1__secondary, .light-hero__primary, .light-hero__secondary) .wp-block-button__link,
+.light-header .light-header__menu-cta a {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ gap: var(--light-space-12);
+ box-sizing: border-box;
+ min-block-size: var(--light-button-height);
+ padding: var(--light-space-12) var(--light-space-24);
+ border: 1px solid transparent;
+ border-radius: var(--light-radius-button);
+ font-family: var(--wp--preset--font-family--inter);
+ font-size: var(--light-type-button);
+ font-weight: 600;
+ line-height: 1.35;
+ text-decoration: none;
+ cursor: pointer;
+}
+
+/* White text keeps strong contrast across the default gradient. */
+:is(.light-v1__primary, .light-hero__primary, .light-header__menu-cta) a {
+ background: var(--light-gradient-primary);
+ color: var(--light-surface);
+ box-shadow: var(--light-shadow-button);
+}
+:is(.light-v1__primary, .light-hero__primary, .light-header__menu-cta) a:hover {
+ background: var(--light-gradient-primary-hover);
+ color: var(--light-surface);
+ box-shadow: var(--light-shadow-button-hover);
+}
+:is(.light-v1__primary, .light-hero__primary, .light-header__menu-cta) a:active {
+ background: var(--light-gradient-primary-active);
+ color: var(--light-surface);
+ box-shadow: var(--light-shadow-button-active);
+}
+
+/* Secondary actions inherit their surface context. */
+:is(.light-v1__secondary, .light-hero__secondary) .wp-block-button__link {
+ background: transparent;
+ border: 1px solid var(--light-border-strong);
+ color: inherit;
+}
+:is(.light-v1__secondary, .light-hero__secondary) .wp-block-button__link:is(:hover, :active) {
+ background: var(--light-bg-soft);
+ color: var(--light-text);
+}
+:is(.light-final, .light-urgent, .light-hero) :is(.light-v1__secondary, .light-hero__secondary) .wp-block-button__link {
+ border-color: var(--light-text-on-dark-muted);
+ color: var(--light-text-on-dark);
+}
+:is(.light-final, .light-urgent, .light-hero) :is(.light-v1__secondary, .light-hero__secondary) .wp-block-button__link:is(:hover, :active) {
+ background: var(--light-on-dark-hover);
+ color: var(--light-text-on-dark);
+}
+:is(.light-v1__primary, .light-v1__secondary, .light-hero__primary, .light-hero__secondary, .light-header__menu-cta) a:focus-visible {
+ outline: var(--light-focus-outline);
+ outline-offset: var(--light-focus-offset);
+ box-shadow: var(--light-focus-ring);
+}
+
+/* Native Details: one disclosure interaction everywhere. */
+.light-faq__questions details {
+ margin-block: 0;
+ border-block-end: 1px solid var(--light-border);
+}
+.light-faq__questions { border-block-start: 1px solid var(--light-border); }
+.light-faq__questions details > summary {
+ position: relative;
+ display: block;
+ box-sizing: border-box;
+ min-block-size: 44px;
+ padding: var(--light-space-24) var(--light-space-32) var(--light-space-24) 0;
+ list-style: none;
+ font-size: var(--light-type-question);
+ font-weight: 600;
+ line-height: 1.4;
+ letter-spacing: -.015em;
+ cursor: pointer;
+}
+.light-faq__questions details > summary:hover { color: var(--light-primary); }
+.light-faq__questions summary::-webkit-details-marker { display: none; }
+.light-faq__questions summary::before,
+.light-faq__questions summary::after {
+ content: '';
+ position: absolute;
+ inset-inline-end: var(--light-space-4);
+ inset-block-start: calc(50% - 1px);
+ inline-size: var(--light-space-16);
+ block-size: 2px;
+ background: var(--light-primary);
+}
+.light-faq__questions summary::after { transform: rotate(90deg); }
+.light-faq__questions details[open] > summary::after { transform: rotate(0); }
+.light-faq .light-faq__questions details > p {
+ margin: 0;
+ padding: 0 var(--light-space-24) var(--light-space-24) 0;
+ max-inline-size: var(--light-measure-answer);
+ font-size: var(--light-type-body);
+ line-height: var(--light-leading-body);
+ color: var(--light-text-muted);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+ :is(.light-v1__primary, .light-v1__secondary, .light-hero__primary, .light-hero__secondary, .light-header__menu-cta) a {
+  transition: transform var(--light-duration-standard) var(--light-ease), box-shadow var(--light-duration-standard) var(--light-ease), border-color var(--light-duration-standard) var(--light-ease);
+ }
+ :is(.light-v1__primary, .light-v1__secondary, .light-hero__primary, .light-header__menu-cta) a:hover { transform: translateY(-1px); }
+ :is(.light-v1__primary, .light-v1__secondary, .light-hero__primary, .light-header__menu-cta) a:active { transform: translateY(0); }
+ .light-faq__questions summary::after { transition: transform var(--light-duration-fast) var(--light-ease); }
+}
+@media (prefers-reduced-motion: reduce) {
+ :where(.wp-site-blocks, .editor-styles-wrapper) { scroll-behavior: auto; }
+ :is(.light-v1__primary, .light-v1__secondary, .light-hero__primary, .light-hero__secondary, .light-header__menu-cta) a,
+ .light-faq__questions summary::after { transition: none; }
+}

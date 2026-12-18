@@ -1,0 +1,115 @@
+/* Header. The native Navigation block owns every label, URL and the mobile overlay
+ * (core's Interactivity API). This layer changes presentation only.
+ * Keep the 75rem breakpoint in sync with assets/js/header.js. */
+.light-header.light-header {
+ padding: var(--light-space-8) 0;
+ border-block-end: 1px solid var(--light-border);
+}
+.light-header .light-header__inner {
+ box-sizing: border-box;
+ inline-size: min(calc(100% - 2 * var(--light-gutter)), var(--light-container-max));
+ max-inline-size: var(--light-container-max);
+ margin-inline: auto;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: var(--light-space-16);
+}
+.light-header__brand { display: flex; align-items: center; gap: var(--light-space-12); min-inline-size: 0; }
+.light-header__brand .wp-block-site-logo img { display: block; max-block-size: 56px; inline-size: auto; object-fit: contain; }
+.light-header__brand .wp-block-site-title { margin: 0; font-size: 1.125rem; letter-spacing: -.02em; }
+.light-header__brand .wp-block-site-title a { display: inline-flex; align-items: center; min-block-size: 44px; color: var(--light-text); text-decoration: none; }
+.light-header__nav { font-size: var(--light-type-navigation); font-weight: 500; letter-spacing: -.015em; line-height: 1.4; }
+.light-header .wp-block-navigation-item__content {
+ display: inline-flex; align-items: center; min-block-size: 44px;
+ padding-inline: var(--light-space-8); box-sizing: border-box; text-decoration: none; white-space: nowrap;
+}
+.light-header .wp-block-navigation-item:not(.light-header__menu-cta) > .wp-block-navigation-item__content:is(:hover, :active),
+.light-header .current-menu-item > .wp-block-navigation-item__content,
+.light-header .wp-block-navigation-item__content[aria-current="page"] {
+ color: var(--light-primary); text-decoration: underline; text-underline-offset: .35em;
+}
+.light-header .light-header__menu-cta .wp-block-navigation-item__content {
+ justify-content: center; min-block-size: var(--light-button-height-compact);
+ padding: var(--light-space-12) var(--light-space-20);
+ font-size: var(--light-type-button); font-weight: 600; line-height: 1.3;
+ color: var(--light-surface); text-decoration: none;
+}
+.light-header .wp-block-navigation__responsive-container-open,
+.light-header .wp-block-navigation__responsive-container-close {
+ align-items: center; justify-content: center; min-inline-size: 44px; min-block-size: 44px;
+ padding: var(--light-space-8); box-sizing: border-box;
+}
+
+/* Mobile: core overlay, restyled as a dark full-height panel. */
+@media (max-width: 74.999rem) {
+ .light-header__nav .wp-block-navigation__responsive-container:not(.is-menu-open) { display: none; }
+ .light-header__nav .wp-block-navigation__responsive-container-open { display: flex; }
+ .light-header__nav .wp-block-navigation__responsive-container.is-menu-open {
+  padding: var(--light-space-24);
+  background: var(--light-bg-dark) !important;
+  color: var(--light-text-on-dark) !important;
+ }
+ .light-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+  align-items: stretch; padding-block-start: calc(44px + var(--light-space-24)); gap: 0;
+ }
+ .light-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__container { align-items: stretch; gap: 0; inline-size: 100%; }
+ .light-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item {
+  align-items: stretch; inline-size: 100%; border-block-end: 1px solid rgb(255 255 255 / 14%);
+ }
+ .light-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item__content {
+  min-block-size: 64px; padding: var(--light-space-16) 0;
+  font-size: clamp(2rem, 8vw, 3rem); font-weight: 500; line-height: 1.12; letter-spacing: -.035em;
+  white-space: normal; color: inherit;
+ }
+ .light-header__nav .wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation-item:not(.light-header__menu-cta) > a:is(:hover, :focus-visible, [aria-current="page"]) {
+  color: var(--light-on-dark-accent); text-decoration: none;
+ }
+ .light-header__nav .wp-block-navigation__responsive-container.is-menu-open .light-header__menu-cta { margin-block-start: var(--light-space-32); border: 0; }
+ .light-header__nav .wp-block-navigation__responsive-container.is-menu-open .light-header__menu-cta a {
+  justify-content: center; min-block-size: var(--light-button-height);
+  font-size: var(--light-type-button); font-weight: 600; letter-spacing: 0;
+ }
+}
+
+/* Desktop: sticky header that contracts on scroll (state.isCompact). */
+@media (min-width: 75rem) {
+ /* Reserve the expanded height even while the visible surface contracts. */
+ .wp-site-blocks > header.wp-block-template-part:has(.light-header) {
+  position: sticky; top: var(--wp-admin--admin-bar--height, 0px); z-index: 100;
+  block-size: 90px; pointer-events: none;
+ }
+ .light-header.light-header {
+  box-sizing: border-box; block-size: 90px; padding: 0; pointer-events: auto;
+  border-block-end: 1px solid rgb(64 35 95 / 8%);
+  background: var(--light-surface); color: var(--light-text);
+ }
+ .light-header .light-header__inner { block-size: 89px; column-gap: var(--light-space-32); }
+ .light-header__nav .wp-block-navigation__container { flex-wrap: nowrap; gap: clamp(32px, 2.4vw, 40px); }
+ .light-header .wp-block-navigation-item__content { padding-inline: 0; color: var(--light-text); }
+ .light-header .wp-block-navigation-item:not(.light-header__menu-cta) > .wp-block-navigation-item__content:is(:hover, :active),
+ .light-header .current-menu-item > .wp-block-navigation-item__content,
+ .light-header .wp-block-navigation-item__content[aria-current] { color: var(--light-text); text-decoration: none; }
+ .light-header__nav .wp-block-navigation-item:not(.light-header__menu-cta) > a { position: relative; }
+ .light-header__nav .wp-block-navigation-item:not(.light-header__menu-cta) > a::after {
+  content: ''; position: absolute; inset: auto 0 0; block-size: 2px;
+  background: var(--light-primary); transform: scaleX(0); transform-origin: left;
+ }
+ .light-header__nav .wp-block-navigation-item:not(.light-header__menu-cta) > a:is(:hover, :focus-visible, [aria-current])::after,
+ .light-header__nav .current-menu-item > a::after { transform: scaleX(1); }
+ .light-header .light-header__menu-cta a { min-block-size: 52px; padding: 12px 24px; }
+ .light-header.is-compact {
+  block-size: 74px; background: rgb(255 255 255 / 96%);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+ }
+ .light-header.is-compact .light-header__inner { transform: translateY(-8px); }
+ .light-header.is-compact .light-header__brand img { transform: scale(.9); transform-origin: left center; }
+ .light-header.is-compact .light-header__menu-cta a { min-block-size: 46px; padding-block: 9px; }
+ /* Anchor destinations clear the sticky surface, including the admin toolbar. */
+ html { scroll-padding-block-start: calc(90px + var(--wp-admin--admin-bar--height, 0px)); }
+ @media (prefers-reduced-motion: no-preference) {
+  .light-header { transition: block-size 280ms var(--light-ease), background-color 280ms var(--light-ease); }
+  .light-header__inner, .light-header__brand img { transition: transform 280ms var(--light-ease); }
+  .light-header__nav .wp-block-navigation-item > a::after { transition: transform 280ms var(--light-ease); }
+ }
+}

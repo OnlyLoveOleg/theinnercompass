@@ -1,0 +1,14 @@
+/*
+Theme Name: Light
+Description: A lightweight native block theme foundation with editable homepage patterns, a shared design system and a responsive header.
+Version: 1.0.0
+Requires at least: 7.2
+Tested up to: 7.2
+Requires PHP: 8.2
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: light
+Tags: full-site-editing, block-patterns, custom-colors, custom-logo, editor-style, wide-blocks
+*/
+
+/* Design tokens live in theme.json; shared enhancements in assets/css/base.css. */

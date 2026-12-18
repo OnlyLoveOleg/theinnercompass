@@ -1,0 +1,126 @@
+/* Spatial system. theme.json owns widths, measures and spacing values.
+ * Loads before design-system.css, so the --light-space-* aliases resolve lazily. */
+:root, .editor-styles-wrapper {
+ --light-container-max: var(--wp--style--global--wide-size);
+ --light-gutter: var(--light-space-20);
+ --light-grid-columns: 4;
+ --light-grid-gap: var(--light-space-16);
+ --light-measure-small: var(--wp--custom--measure--small);
+ --light-measure-body: var(--wp--custom--measure--body);
+ --light-measure-reading: var(--wp--custom--measure--reading);
+ --light-section-compact: clamp(var(--light-space-40), 5vw, var(--light-space-80));
+ --light-section-standard: clamp(var(--light-space-64), 8.333vw, var(--light-space-120));
+ --light-section-editorial: clamp(calc(var(--light-space-64) + var(--light-space-8)), 10vw, var(--light-space-144));
+}
+@media (min-width: 430px) {
+ :root, .editor-styles-wrapper { --light-gutter: var(--light-space-24); }
+}
+@media (min-width: 768px) {
+ :root, .editor-styles-wrapper {
+  --light-gutter: var(--light-space-32);
+  --light-grid-columns: 8;
+  --light-grid-gap: var(--light-space-24);
+ }
+}
+@media (min-width: 1200px) {
+ :root, .editor-styles-wrapper {
+  --light-gutter: var(--light-space-48);
+  --light-grid-columns: 12;
+ }
+}
+@media (min-width: 1440px) {
+ :root, .editor-styles-wrapper { --light-gutter: var(--light-space-64); }
+}
+@media (min-width: 1600px) {
+ :root, .editor-styles-wrapper { --light-grid-gap: var(--light-space-32); }
+}
+
+/* Put a flow-layout container directly inside a full-bleed, unpadded Group.
+ * Do not combine this gutter-owning container with nested global padding. */
+.light-container.light-container {
+ box-sizing: border-box;
+ inline-size: min(calc(100% - 2 * var(--light-gutter)), var(--light-container-max));
+ max-inline-size: var(--light-container-max);
+ margin-inline: auto;
+}
+.light-grid {
+ display: grid;
+ grid-template-columns: repeat(var(--light-grid-columns), minmax(0, 1fr));
+ gap: var(--light-grid-gap);
+}
+.light-grid > * {
+ min-inline-size: 0;
+ margin-block-start: 0;
+ grid-column: var(--light-start-mobile, auto) / span var(--light-span-mobile, 4);
+}
+@media (min-width: 768px) {
+ .light-grid > * { grid-column: var(--light-start-tablet, auto) / span var(--light-span-tablet, 8); }
+}
+@media (min-width: 1200px) {
+ .light-grid > * { grid-column: var(--light-start-desktop, auto) / span var(--light-span-desktop, 12); }
+}
+.light-grid--cards > * {
+ --light-span-mobile: 4;
+ --light-span-tablet: 4;
+ --light-span-desktop: 3;
+}
+.light-section { padding-block: var(--light-section-space, var(--light-section-standard)); }
+.light-section--compact { --light-section-space: var(--light-section-compact); }
+.light-section--editorial { --light-section-space: var(--light-section-editorial); }
+
+/* Keep these enhancements scoped to site content and the block editor canvas. */
+:where(.wp-site-blocks, .editor-styles-wrapper) {
+ overflow-wrap: break-word;
+}
+:where(.wp-site-blocks, .editor-styles-wrapper) a {
+ text-underline-offset: 0.15em;
+ text-decoration-thickness: 0.08em;
+}
+:where(.wp-site-blocks, .editor-styles-wrapper) .wp-block-button__link,
+:where(.wp-site-blocks, .editor-styles-wrapper) .wp-block-navigation__responsive-container-open,
+:where(.wp-site-blocks, .editor-styles-wrapper) .wp-block-navigation__responsive-container-close {
+ min-inline-size: var(--wp--custom--button--compact-height);
+ min-block-size: var(--wp--custom--button--compact-height);
+}
+
+/* Native Button geometry fallback. Shared surfaces, states and focus live in design-system.css. */
+:is(.wp-site-blocks, .editor-styles-wrapper) .wp-block-button__link {
+ display: inline-flex;
+ align-items: center;
+ justify-content: center;
+ box-sizing: border-box;
+ min-block-size: var(--wp--custom--button--height);
+ padding: var(--light-space-12) var(--light-space-24);
+ border-radius: var(--light-radius-button);
+ font-family: var(--wp--preset--font-family--inter);
+ font-size: var(--light-type-button);
+ font-weight: 600;
+ line-height: 1.4;
+ text-decoration: none;
+}
+
+/* Native outline variation: the same geometry and focus ring as the primary. */
+:is(.wp-site-blocks, .editor-styles-wrapper) .wp-block-button.is-style-outline .wp-block-button__link {
+ border: 1px solid var(--light-primary);
+ padding: calc(var(--light-space-12) - 1px) calc(var(--light-space-24) - 1px);
+ background: transparent;
+ color: var(--light-primary);
+}
+:is(.wp-site-blocks, .editor-styles-wrapper) .wp-block-button.is-style-outline .wp-block-button__link:hover {
+ background: var(--light-primary);
+ color: var(--light-surface);
+}
+:is(.wp-site-blocks, .editor-styles-wrapper) .wp-block-button.is-style-outline .wp-block-button__link:active {
+ border-color: var(--light-text);
+ background: var(--light-text);
+ color: var(--light-surface);
+}
+:is(.wp-site-blocks, .editor-styles-wrapper) .wp-block-button .wp-block-button__link:disabled {
+ opacity: 0.5;
+ cursor: not-allowed;
+}
+
+/* Default page and landing page shells. */
+.light-default-page { padding-block: var(--light-section-compact); }
+.wp-site-blocks > .light-landing,
+.light-landing > .wp-block-post-content > .alignfull { margin-block: 0; }
